@@ -1,0 +1,143 @@
+
+/* =========================================
+   FLEETFLOW — OFFICIAL BRAND LOGO
+========================================= */
+
+.fleetflow-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  text-align: center;
+}
+
+/* F + Truck symbol */
+
+.fleetflow-symbol {
+  display: block;
+  width: 170px;
+  height: 120px;
+  overflow: visible;
+
+  filter: drop-shadow(0 0 15px #078cff50);
+
+  animation: fleetflowLogoGlow 3s ease-in-out infinite;
+}
+
+@keyframes fleetflowLogoGlow {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 12px #078cff45);
+  }
+
+  50% {
+    filter: drop-shadow(0 0 26px #168bff95);
+  }
+}
+
+/* Wordmark */
+
+.fleetflow-wordmark {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.fleetflow-wordmark h1 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin: 2px 0 0;
+
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(42px, 7vw, 76px);
+  font-weight: 700;
+  font-style: italic;
+
+  line-height: 1;
+  letter-spacing: -3.5px;
+}
+
+.fleetflow-wordmark .fleet-word {
+  color: #F5F8FF;
+  font-family: "Space Grotesk", sans-serif;
+}
+
+.fleetflow-wordmark .flow-word {
+  color: #12BAFF;
+  font-family: "Space Grotesk", sans-serif;
+
+  text-shadow: 0 0 25px #078cff35;
+}
+
+/* Brand tagline */
+
+.fleetflow-wordmark p {
+  margin: 13px 0 0;
+
+  color: #A9C4E6;
+
+  font-family: "Manrope", sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+
+/* Compact logo */
+
+.fleetflow-brand.compact .fleetflow-symbol {
+  width: 75px;
+  height: 55px;
+}
+
+.fleetflow-brand.compact .fleetflow-wordmark h1 {
+  font-size: 27px;
+  letter-spacing: -1.2px;
+}
+
+.fleetflow-brand.compact .fleetflow-wordmark p {
+  font-size: 7px;
+  letter-spacing: 1.8px;
+  margin-top: 7px;
+}
+
+/* Icon-only logo */
+
+.fleetflow-brand.icon-only .fleetflow-symbol {
+  width: 65px;
+  height: 48px;
+}
+
+.fleetflow-brand.icon-only .fleetflow-wordmark {
+  display: none;
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+  .fleetflow-symbol {
+    width: 135px;
+    height: 100px;
+  }
+
+  .fleetflow-wordmark h1 {
+    font-size: 51px;
+  }
+
+  .fleetflow-wordmark p {
+    font-size: 8px;
+    letter-spacing: 3px;
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .fleetflow-symbol {
+    animation: none;
+  }
+}

@@ -1,0 +1,520 @@
+
+.topbar {
+  position: relative;
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 100px;
+  padding: 20px 32px;
+  background: rgba(8, 20, 38, 0.94);
+  border-bottom: 1px solid rgba(108, 163, 220, 0.12);
+  backdrop-filter: blur(18px);
+  gap: 24px;
+}
+
+/* HEADING */
+
+.topbar-eyebrow {
+  margin: 0 0 7px;
+  color: #32bde8;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+}
+
+.topbar-heading h1 {
+  margin: 0;
+  color: #f5f8ff;
+  font-size: 25px;
+  font-weight: 750;
+  letter-spacing: -0.8px;
+}
+
+.topbar-subtitle {
+  margin: 5px 0 0;
+  color: #8299b5;
+  font-size: 12px;
+}
+
+/* ACTIONS */
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.topbar-date {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #8da5c0;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.topbar-date svg {
+  color: #32d5ff;
+}
+
+/* SEARCH */
+
+.topbar-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 230px;
+  height: 41px;
+  padding: 0 12px;
+  color: #7189a5;
+  background: #10243e;
+  border: 1px solid rgba(111, 178, 255, 0.13);
+  border-radius: 10px;
+  transition: all 0.2s ease;
+}
+
+.topbar-search:focus-within {
+  border-color: rgba(50, 213, 255, 0.5);
+  box-shadow: 0 0 0 3px rgba(50, 213, 255, 0.06);
+}
+
+.topbar-search input {
+  width: 100%;
+  min-width: 0;
+  color: #f5f8ff;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-family: inherit;
+  font-size: 11px;
+}
+
+.topbar-search input::placeholder {
+  color: #647d99;
+}
+
+.topbar-shortcut {
+  padding: 3px 5px;
+  color: #7189a5;
+  background: #1b3451;
+  border-radius: 4px;
+  font-size: 9px;
+  white-space: nowrap;
+}
+
+/* ICON BUTTON */
+
+.topbar-dropdown-wrapper,
+.topbar-profile-wrapper {
+  position: relative;
+}
+
+.topbar-icon-button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 41px;
+  height: 41px;
+  color: #a5bad2;
+  background: #10243e;
+  border: 1px solid rgba(111, 178, 255, 0.13);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.topbar-icon-button:hover {
+  color: #32d5ff;
+  background: #173453;
+  border-color: rgba(50, 213, 255, 0.25);
+}
+
+.topbar-notification-dot {
+  position: absolute;
+  top: 9px;
+  right: 10px;
+  width: 7px;
+  height: 7px;
+  background: #ff788d;
+  border: 1px solid #10243e;
+  border-radius: 50%;
+  box-shadow: 0 0 8px rgba(255, 120, 141, 0.6);
+}
+
+/* PROFILE */
+
+.topbar-profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 3px 0 3px 5px;
+  color: #f5f8ff;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.topbar-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 39px;
+  height: 39px;
+  color: #ffffff;
+  background: linear-gradient(135deg, #168bff, #32d5ff);
+  border: 2px solid rgba(50, 213, 255, 0.2);
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.topbar-profile-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.topbar-profile-info strong {
+  max-width: 125px;
+  overflow: hidden;
+  color: #edf5ff;
+  font-size: 11px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.topbar-profile-info span {
+  color: #8199b4;
+  font-size: 10px;
+}
+
+.topbar-profile-chevron {
+  color: #8199b4;
+  transition: transform 0.2s ease;
+}
+
+/* DROPDOWNS */
+
+.topbar-dropdown {
+  position: absolute;
+  top: calc(100% + 14px);
+  right: 0;
+  z-index: 200;
+  width: 300px;
+  padding: 16px;
+  background: #10243e;
+  border: 1px solid rgba(111, 178, 255, 0.18);
+  border-radius: 14px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+  animation: topbarDropdownIn 0.2s ease;
+}
+
+@keyframes topbarDropdownIn {
+  from {
+    opacity: 0;
+    transform: translateY(-7px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.topbar-dropdown-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 13px;
+  border-bottom: 1px solid rgba(111, 178, 255, 0.12);
+}
+
+.topbar-dropdown-heading h3 {
+  margin: 0;
+  color: #f5f8ff;
+  font-size: 14px;
+}
+
+.topbar-dropdown-heading p {
+  margin: 4px 0 0;
+  color: #8299b5;
+  font-size: 10px;
+}
+
+.notification-count {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  color: #ffffff;
+  background: #168bff;
+  border-radius: 7px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.notification-item {
+  display: flex;
+  gap: 11px;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(111, 178, 255, 0.09);
+}
+
+.notification-indicator {
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  margin-top: 4px;
+  border-radius: 50%;
+}
+
+.notification-indicator.blue {
+  background: #32d5ff;
+}
+
+.notification-indicator.orange {
+  background: #ffad62;
+}
+
+.notification-item strong {
+  color: #eaf3ff;
+  font-size: 11px;
+}
+
+.notification-item p {
+  margin: 5px 0;
+  color: #91a5bd;
+  font-size: 10px;
+}
+
+.notification-item small {
+  color: #617d9d;
+  font-size: 9px;
+}
+
+.notification-footer {
+  padding-top: 13px;
+  color: #617d9d;
+  font-size: 9px;
+  text-align: center;
+}
+
+/* PROFILE DROPDOWN */
+
+.profile-dropdown {
+  width: 245px;
+  padding: 10px;
+}
+
+.profile-dropdown-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 6px 14px;
+  border-bottom: 1px solid rgba(111, 178, 255, 0.12);
+}
+
+.profile-dropdown-header > div:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.profile-dropdown-header strong {
+  overflow: hidden;
+  color: #ffffff;
+  font-size: 11px;
+  text-overflow: ellipsis;
+}
+
+.profile-dropdown-header span {
+  overflow: hidden;
+  color: #8299b5;
+  font-size: 9px;
+  text-overflow: ellipsis;
+}
+
+.profile-dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 11px 9px;
+  color: #a7bbd2;
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 11px;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.profile-dropdown-item:hover {
+  color: #ffffff;
+  background: rgba(22, 139, 255, 0.13);
+}
+
+.profile-dropdown-item.logout-item {
+  margin-top: 5px;
+  color: #ff8795;
+  border-top: 1px solid rgba(111, 178, 255, 0.1);
+  border-radius: 0 0 8px 8px;
+}
+
+.profile-dropdown-item.logout-item:hover {
+  color: #ffffff;
+  background: rgba(255, 120, 141, 0.12);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1100px) {
+  .topbar {
+    padding-right: 22px;
+    padding-left: 22px;
+  }
+
+  .topbar-actions {
+    gap: 12px;
+  }
+
+  .topbar-date {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .topbar {
+    min-height: 83px;
+    padding: 15px 20px;
+  }
+
+  .topbar-heading h1 {
+    font-size: 21px;
+  }
+
+  .topbar-actions {
+    gap: 10px;
+  }
+
+  .topbar-search {
+    display: none;
+  }
+
+  .topbar-profile-info,
+  .topbar-profile-chevron {
+    display: none;
+  }
+
+  .topbar-profile {
+    padding: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .topbar {
+    align-items: flex-start;
+    gap: 10px;
+    padding: 14px 15px;
+  }
+
+  .topbar-heading h1 {
+    font-size: 19px;
+  }
+
+  .topbar-subtitle {
+    font-size: 10px;
+  }
+
+  .topbar-eyebrow {
+    font-size: 8px;
+  }
+
+  .topbar-actions {
+    gap: 7px;
+  }
+
+  .topbar-icon-button {
+    width: 36px;
+    height: 36px;
+  }
+
+  .topbar-avatar {
+    width: 36px;
+    height: 36px;
+  }
+
+  .topbar-dropdown {
+    position: fixed;
+    top: 145px;
+    right: 12px;
+    width: min(300px, calc(100vw - 24px));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .topbar *,
+  .topbar *::before,
+  .topbar *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* =========================================
+   FLEETFLOW — PREMIUM TOPBAR TYPOGRAPHY
+========================================= */
+
+.topbar,
+.topbar * {
+  font-family: "Manrope", sans-serif;
+}
+
+.topbar h1,
+.topbar h2,
+.topbar h3,
+.topbar-eyebrow,
+.topbar-brand,
+.topbar-dropdown-heading h3 {
+  font-family: "Space Grotesk", sans-serif;
+}
+
+.topbar h1 {
+  font-weight: 700;
+  letter-spacing: -0.045em;
+}
+
+.topbar-subtitle {
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.topbar-eyebrow {
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.topbar-profile-info strong,
+.topbar-dropdown strong {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.topbar-search input {
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.topbar-date {
+  font-weight: 600;
+}

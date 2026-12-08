@@ -1,0 +1,596 @@
+
+/* =========================================
+   FLEETFLOW — LOADING SCREEN
+========================================= */
+
+.fleetflow-loading {
+  min-height: 100vh;
+  min-height: 100dvh;
+  width: 100%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  isolation: isolate;
+
+  background:
+    radial-gradient(ellipse at 50% 40%, #071f4c 0%, transparent 55%),
+    linear-gradient(180deg, #020a20 0%, #061638 60%, #020a20 100%);
+
+  color: #f5f8ff;
+
+  font-family: "Manrope", sans-serif;
+  font-weight: 400;
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.fleetflow-loading *,
+.fleetflow-loading *::before,
+.fleetflow-loading *::after {
+  box-sizing: border-box;
+}
+
+.loading-main {
+  width: min(90%, 650px);
+  position: relative;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 35px 0 100px;
+}
+
+/* BACKGROUND */
+
+.background-grid {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  opacity: 0.12;
+
+  background-image:
+    linear-gradient(#2763a0 1px, transparent 1px),
+    linear-gradient(90deg, #2763a0 1px, transparent 1px);
+
+  background-size: 65px 65px;
+
+  mask-image: radial-gradient(ellipse, black, transparent 75%);
+}
+
+.background-glow {
+  position: absolute;
+  z-index: -2;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  filter: blur(115px);
+  pointer-events: none;
+}
+
+.glow-one {
+  background: #006dff;
+  opacity: 0.18;
+  top: 5%;
+  left: 8%;
+  animation: backgroundFloat 8s ease-in-out infinite alternate;
+}
+
+.glow-two {
+  background: #00caff;
+  opacity: 0.15;
+  bottom: 5%;
+  right: 5%;
+  animation: backgroundFloat 9s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes backgroundFloat {
+  to {
+    transform: translate(70px, 45px) scale(1.15);
+  }
+}
+
+/* OFFICIAL LOGO POSITIONING */
+
+.fleetflow-loading .fleetflow-brand {
+  margin-bottom: 25px;
+}
+
+.fleetflow-loading .fleetflow-symbol {
+  width: 170px;
+  height: 120px;
+}
+
+.fleetflow-loading .fleetflow-wordmark h1 {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(47px, 7vw, 76px);
+  font-weight: 700;
+  font-style: italic;
+  letter-spacing: -3.5px;
+}
+
+.fleetflow-loading .fleetflow-wordmark .fleet-word,
+.fleetflow-loading .fleetflow-wordmark .flow-word {
+  font-family: "Space Grotesk", sans-serif;
+}
+
+.fleetflow-loading .fleetflow-wordmark p {
+  font-family: "Manrope", sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 4px;
+}
+
+/* ROUTE NETWORK */
+
+.world-routes {
+  position: absolute;
+  top: 8%;
+  left: 0;
+  width: 100%;
+  height: 350px;
+  z-index: -1;
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.world-routes svg {
+  width: 100%;
+  height: 100%;
+}
+
+.world-route {
+  fill: none;
+  stroke: #168bff;
+  stroke-width: 1.6;
+  stroke-dasharray: 4 9;
+  animation: routeMovement 18s linear infinite;
+}
+
+.second-route {
+  stroke: #30d5ff;
+  opacity: 0.6;
+  animation-direction: reverse;
+}
+
+.third-route {
+  opacity: 0.3;
+}
+
+@keyframes routeMovement {
+  to {
+    stroke-dashoffset: -300;
+  }
+}
+
+.world-pin {
+  position: absolute;
+  color: #32d5ff;
+  filter: drop-shadow(0 0 9px #168bff);
+}
+
+.pin-a {
+  top: 50%;
+  left: 17%;
+}
+
+.pin-b {
+  top: 12%;
+  left: 64%;
+}
+
+.pin-c {
+  top: 65%;
+  right: 14%;
+}
+
+.pin-d {
+  top: 30%;
+  left: 38%;
+}
+
+/* MAIN MESSAGE */
+
+.loading-heading {
+  margin-top: 0;
+}
+
+.loading-heading h2 {
+  margin: 0;
+
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(27px, 4vw, 39px);
+  font-weight: 700;
+  letter-spacing: -1.8px;
+  line-height: 1.2;
+}
+
+.loading-heading h2 span {
+  color: #18c6ff;
+  font-family: "Space Grotesk", sans-serif;
+  font-style: italic;
+}
+
+.heading-underline {
+  height: 2px;
+  width: 110px;
+  margin: 12px auto;
+
+  background: linear-gradient(90deg, transparent, #13baff, transparent);
+  box-shadow: 0 0 10px #168bff;
+}
+
+.loading-heading p {
+  color: #b2c5df;
+
+  font-family: "Manrope", sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.1px;
+
+  margin: 0;
+}
+
+/* TRUCK SPINNER */
+
+.truck-spinner {
+  position: relative;
+  width: 165px;
+  height: 165px;
+  margin-top: 23px;
+
+  display: grid;
+  place-items: center;
+}
+
+.spinner-circle {
+  position: relative;
+  width: 126px;
+  height: 126px;
+  border-radius: 50%;
+
+  display: grid;
+  place-items: center;
+
+  background: radial-gradient(circle, #0d2852, #07172f);
+  border: 9px solid #142d56;
+
+  box-shadow:
+    0 0 30px #168bff25,
+    inset 0 0 20px #168bff20;
+}
+
+.spinner-glowing-ring {
+  position: absolute;
+  inset: -9px;
+
+  border: 9px solid transparent;
+  border-top-color: #28dcff;
+  border-right-color: #168bff;
+  border-radius: 50%;
+
+  animation: spinnerRotate 1.4s linear infinite;
+  filter: drop-shadow(0 0 7px #16aaff);
+}
+
+.spinner-truck {
+  position: relative;
+  z-index: 2;
+  color: white;
+  filter: drop-shadow(0 0 8px #20bfff);
+}
+
+.spinner-orbit {
+  position: absolute;
+  border: 1px solid #168bff50;
+  border-radius: 50%;
+}
+
+.orbit-outer {
+  width: 164px;
+  height: 164px;
+  border-style: dashed;
+  animation: spinnerRotate 15s linear infinite reverse;
+}
+
+.orbit-inner {
+  width: 143px;
+  height: 143px;
+  animation: spinnerRotate 10s linear infinite;
+}
+
+.truck-speed-lines {
+  position: absolute;
+  width: 25px;
+  height: 2px;
+  left: -20px;
+  top: 50%;
+
+  background: #32d5ff;
+  box-shadow: 0 5px 0 #168bff;
+  filter: drop-shadow(0 0 5px #32d5ff);
+}
+
+@keyframes spinnerRotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* LOADING PROGRESS */
+
+.loading-message {
+  margin: 13px 0 22px;
+
+  color: #e1edff;
+  font-family: "Manrope", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.15px;
+}
+
+.loading-progress {
+  position: relative;
+  width: min(90%, 450px);
+  height: 6px;
+
+  border-radius: 30px;
+  overflow: hidden;
+  background: #18345e;
+}
+
+.loading-progress-fill {
+  position: absolute;
+  height: 100%;
+  width: 40%;
+
+  border-radius: inherit;
+
+  background: linear-gradient(90deg, #168bff, #32d5ff, #b0f3ff);
+  box-shadow: 0 0 15px #168bff;
+}
+
+/* FEATURES */
+
+.loading-features {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  margin-top: 35px;
+}
+
+.loading-feature {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  color: #e0edff;
+
+  font-family: "Manrope", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.1px;
+}
+
+.loading-feature svg {
+  color: #168bff;
+  filter: drop-shadow(0 0 5px #168bff);
+}
+
+/* CITY AND ROAD */
+
+.city-road {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 185px;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.city-skyline {
+  position: absolute;
+  bottom: 78px;
+  width: 100%;
+  height: 115px;
+
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+
+  opacity: 0.55;
+}
+
+.city-building {
+  width: var(--building-width);
+  height: var(--building-height);
+
+  background: linear-gradient(180deg, #102e55, #06172e);
+  border-top: 2px solid #174a83;
+  position: relative;
+}
+
+.city-building::before {
+  content: "";
+  position: absolute;
+  inset: 8px 5px;
+
+  background-image: repeating-linear-gradient(
+    0deg,
+    #178bff70 0 3px,
+    transparent 3px 12px
+  );
+
+  opacity: 0.45;
+}
+
+.road-surface {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 80px;
+
+  background: linear-gradient(
+    180deg,
+    #061b39 0%,
+    #020a1b 80%
+  );
+
+  border-top: 2px solid #087cff;
+
+  box-shadow:
+    0 -5px 25px #087cff40,
+    inset 0 12px 25px #087cff15;
+}
+
+.road-light {
+  position: absolute;
+  height: 2px;
+  width: 100%;
+
+  background: linear-gradient(90deg, transparent, #10caff, transparent);
+  box-shadow: 0 0 12px #10caff;
+
+  animation: roadGlow 3s ease-in-out infinite;
+}
+
+.road-light-one {
+  top: 24px;
+}
+
+.road-light-two {
+  top: 48px;
+  opacity: 0.5;
+  animation-delay: 1s;
+}
+
+@keyframes roadGlow {
+  50% {
+    opacity: 0.25;
+    transform: scaleX(0.8);
+  }
+}
+
+.road-truck {
+  position: absolute;
+  top: -50px;
+  left: 0;
+
+  color: #168bff;
+  filter: drop-shadow(0 0 12px #168bff);
+}
+
+/* FOOTER */
+
+.loading-bottom-footer {
+  position: absolute;
+  bottom: 19px;
+  right: 25px;
+  z-index: 5;
+
+  color: #6e8bab;
+
+  font-family: "Manrope", sans-serif;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+  .loading-main {
+    padding-bottom: 90px;
+  }
+
+  .fleetflow-loading .fleetflow-symbol {
+    width: 135px;
+    height: 100px;
+  }
+
+  .fleetflow-loading .fleetflow-wordmark h1 {
+    font-size: 51px;
+  }
+
+  .fleetflow-loading .fleetflow-wordmark p {
+    font-size: 8px;
+    letter-spacing: 3px;
+  }
+
+  .loading-heading h2 {
+    font-size: 27px;
+  }
+
+  .loading-heading p {
+    font-size: 11px;
+  }
+
+  .loading-features {
+    gap: 15px;
+    margin-top: 30px;
+  }
+
+  .loading-feature {
+    gap: 5px;
+    font-size: 11px;
+  }
+
+  .loading-feature svg {
+    width: 17px;
+  }
+
+  .city-road {
+    height: 130px;
+  }
+
+  .city-skyline {
+    bottom: 65px;
+  }
+
+  .road-surface {
+    height: 67px;
+  }
+
+  .world-routes {
+    top: 14%;
+    opacity: 0.45;
+  }
+
+  .loading-bottom-footer {
+    right: 50%;
+    transform: translateX(50%);
+    bottom: 8px;
+    font-size: 8px;
+  }
+}
+
+@media (max-width: 370px) {
+  .loading-features {
+    gap: 10px;
+  }
+
+  .loading-feature {
+    font-size: 10px;
+  }
+
+  .fleetflow-loading .fleetflow-wordmark h1 {
+    font-size: 44px;
+  }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  .fleetflow-loading *,
+  .fleetflow-loading *::before,
+  .fleetflow-loading *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
